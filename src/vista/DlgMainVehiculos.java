@@ -56,7 +56,7 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
         btnEditar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblVehiculos = new javax.swing.JTable();
+        tblVehiculo = new javax.swing.JTable();
         lblCantVehiculos = new javax.swing.JLabel();
         txtCantVehiculos = new javax.swing.JTextField();
 
@@ -139,7 +139,7 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
                 .addContainerGap(22, Short.MAX_VALUE))
         );
 
-        tblVehiculos.setModel(new javax.swing.table.DefaultTableModel(
+        tblVehiculo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -147,7 +147,7 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
 
             }
         ));
-        jScrollPane1.setViewportView(tblVehiculos);
+        jScrollPane1.setViewportView(tblVehiculo);
 
         lblCantVehiculos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblCantVehiculos.setText("Cant. de Vehículos:");
@@ -203,11 +203,11 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowActivated
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-        if (tblVehiculos.getSelectedRowCount() == 1){
+        if (tblVehiculo.getSelectedRowCount() == 1){
             int resp = JOptionPane.showConfirmDialog(this, "¿Desea borrar el vehículo seleccionado?");
             
             if (resp == 0){  //El usuario desea borrar
-                int index = tblVehiculos.getSelectedRow();
+                int index = tblVehiculo.getSelectedRow();
                 
                 listaVeh.remove(index);
                 JOptionPane.showMessageDialog(this, "Vehículo eliminado");
@@ -239,22 +239,22 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
             }
         }
 
-        tblVehiculos.setModel(model);
-        txtCantVehiculos.setText(String.valueOf(tblVehiculos.getRowCount()));
+        tblVehiculo.setModel(model);
+        txtCantVehiculos.setText(String.valueOf(tblVehiculo.getRowCount()));
     }//GEN-LAST:event_txtBuscarKeyReleased
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        if (tblVehiculos.getSelectedRowCount() == 1) {
-            int index = tblVehiculos.getSelectedRow();
+        if (tblVehiculo.getSelectedRowCount() == 1) {
+            int index = tblVehiculo.getSelectedRow();
              Vehiculo veh = new Vehiculo();
              
-             veh.setPlaca(tblVehiculos.getValueAt(index, 0).toString());
-             veh.setMarca(tblVehiculos.getValueAt(index, 1).toString());
-             veh.setModelo(tblVehiculos.getValueAt(index, 2).toString());
-             veh.setTransmision(tblVehiculos.getValueAt(index, 3).toString());
+             veh.setPlaca(tblVehiculo.getValueAt(index, 0).toString());
+             veh.setMarca(tblVehiculo.getValueAt(index, 1).toString());
+             veh.setModelo(tblVehiculo.getValueAt(index, 2).toString());
+             veh.setTransmision(tblVehiculo.getValueAt(index, 3).toString());
              veh.setCilindraje(Integer.parseInt(
-                     tblVehiculos.getValueAt(index, 4).toString()));
-             LocalDate fecha = LocalDate.parse(tblVehiculos.getValueAt(index, 5).toString());
+                     tblVehiculo.getValueAt(index, 4).toString()));
+             LocalDate fecha = LocalDate.parse(tblVehiculo.getValueAt(index, 5).toString());
              
              veh.setFechaCompra(fecha);
             JFrame padre = (JFrame) this.getOwner();
@@ -286,8 +286,8 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
             model.addRow(row);
         }
 
-        tblVehiculos.setModel(model);
-        txtCantVehiculos.setText(String.valueOf(tblVehiculos.getRowCount()));
+        tblVehiculo.setModel(model);
+        txtCantVehiculos.setText(String.valueOf(tblVehiculo.getRowCount()));
     }
     
     /**
@@ -340,7 +340,7 @@ public class DlgMainVehiculos extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBuscar;
     private javax.swing.JLabel lblCantVehiculos;
-    private javax.swing.JTable tblVehiculos;
+    private javax.swing.JTable tblVehiculo;
     private javax.swing.JTextField txtBuscar;
     private javax.swing.JTextField txtCantVehiculos;
     // End of variables declaration//GEN-END:variables
